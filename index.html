@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스마트 출석관리 & 프로젝트 포트폴리오</title>
+    <style>
+        /* CSS 변수 설정: 주색(#B85042), 보조색(#E7E8D1) 및 조화로운 뉴트럴 컬러 */
+        :root {
+            --primary-color: #B85042;
+            --primary-dark: #963E32;
+            --secondary-color: #E7E8D1;
+            --secondary-light: #F4F5EA;
+            --accent-sage: #A7BEAE;
+            --text-dark: #2C2A29;
+            --text-muted: #5C5855;
+            --white: #FFFFFF;
+            --border-radius: 14px;
+            --shadow: 0 8px 24px rgba(184, 80, 66, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* 기본 리셋 및 폰트 설정 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+            color: var(--text-dark);
+            background-color: var(--secondary-light);
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 네비게이션 바 */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(231, 232, 209, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(184, 80, 66, 0.15);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 1. 헤더 (이름, 한 줄 소개) */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0 70px;
+            text-align: center;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 14px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 0 auto 28px;
+            font-weight: 400;
+        }
+
+        .header-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 14px 30px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .header-btn:hover {
+            background-color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* 2. 소개 (출석관리 시스템 소개 및 실시간 출석 체크 데모) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(184, 80, 66, 0.1);
+        }
+
+        .about-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.96rem;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .stat-box {
+            background-color: var(--secondary-color);
+            padding: 16px 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-num {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* 인터랙티브 출석부 위젯 */
+        .attendance-widget {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(184, 80, 66, 0.2);
+        }
+
+        .widget-header h4 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .date-tag {
+            font-size: 0.82rem;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .member-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .member-item {
+            background-color: var(--white);
+            padding: 12px 16px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .member-info strong {
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .member-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .status-btn {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .member-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .delete-btn {
+            border: 1px solid rgba(184, 80, 66, 0.25);
+            background-color: transparent;
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .delete-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .empty-list {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+        }
+
+        .status-present {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .status-late {
+            background-color: #D99B26;
+            color: var(--white);
+        }
+
+        .status-absent {
+            background-color: #E2E0DC;
+            color: var(--text-muted);
+        }
+
+        .add-member-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        .add-member-form input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid rgba(184, 80, 66, 0.25);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .add-member-form button {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 0 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-member-form button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* 3. 프로젝트 갤러리 */
+        .gallery-section {
+            background-color: var(--secondary-color);
+            border-radius: 32px;
+            padding: 70px 20px;
+            margin: 0 12px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-thumb {
+            height: 150px;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            font-size: 2.5rem;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .project-thumb.alt {
+            background-color: #7D443C;
+        }
+
+        .project-thumb.sage {
+            background-color: #5D7A68;
+        }
+
+        .project-body {
+            padding: 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .project-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .project-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            padding-top: 12px;
+            border-top: 1px solid #F0EFEA;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* 4. 스킬 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .skill-item {
+            background-color: var(--white);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .skill-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .skill-percent {
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 10px;
+            background-color: var(--secondary-color);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 999px;
+        }
+
+        .skill-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* 5. 연락처 */
+        .contact-box {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 24px;
+            padding: 44px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-info p {
+            color: var(--secondary-color);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            background-color: rgba(255, 255, 255, 0.12);
+            padding: 12px 16px;
+            border-radius: 10px;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 28px;
+            border-radius: var(--border-radius);
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #DDDAD3;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* 커스텀 알림 토스트 메시지 */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.35s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* 푸터 */
+        footer {
+            text-align: center;
+            padding: 36px 20px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* 모바일 및 태블릿 반응형 처리 */
+        @media (max-width: 860px) {
+            .about-grid,
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            header {
+                padding: 60px 0 54px;
+                border-bottom-left-radius: 24px;
+                border-bottom-right-radius: 24px;
+            }
+
+            header h1 {
+                font-size: 1.9rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .gallery-section {
+                margin: 0;
+                border-radius: 24px;
+                padding: 50px 16px;
+            }
+
+            .gallery-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 26px 20px;
+            }
+
+            .stat-num {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 네비게이션 -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#top" class="nav-logo">체크메이트 · 출석관리</a>
+            <ul class="nav-links">
+                <li><a href="#about">소개</a></li>
+                <li><a href="#projects">갤러리</a></li>
+                <li><a href="#skills">스킬</a></li>
+                <li><a href="#contact">연락처</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. 헤더 (이름, 한 줄 소개) -->
+    <header id="top">
+        <div class="container">
+            <span class="badge">SMART ATTENDANCE SYSTEM</span>
+            <h1>김민준 · 스마트 출석관리</h1>
+            <p>언제 어디서나 클릭 한 번으로 간편하게 기록하고 통계를 확인하는 직관적인 원페이지 출석 솔루션</p>
+            <a href="#about" class="header-btn">실시간 출석체크 체험하기</a>
+        </div>
+    </header>
+
+    <!-- 2. 소개 (서비스 소개 + 실시간 출석부 기능) -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">출석관리 소개</h2>
+                <p class="section-subtitle">복잡한 엑셀 없이 모바일과 PC에서 즉시 출결 현황을 관리합니다.</p>
+            </div>
+
+            <div class="about-grid">
+                <!-- 좌측: 시스템 소개 및 통계 -->
+                <div class="card about-text">
+                    <h3>왜 스마트 출석관리인가요?</h3>
+                    <p>
+                        동아리, 스터디, 학원, 소규모 팀 프로젝트까지 인원 관리가 필요한 모든 곳에서 활용할 수 있도록 설계되었습니다.
+                        별도의 앱 설치 없이 웹 브라우저만으로 출석·지각·결석 상태를 실시간 전환하고 즉시 출석률을 산출합니다.
+                    </p>
+                    <p>
+                        우측의 <strong>실시간 출석부 데모</strong>에서 상태 버튼을 눌러보거나 새로운 인원을 직접 추가해 보세요!
+                    </p>
+
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <span class="stat-num" id="stat-total">4명</span>
+                            <span class="stat-label">전체 인원</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="stat-present">3명</span>
+                            <span class="stat-label">출석 완료</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num" id="stat-rate">75%</span>
+                            <span class="stat-label">현재 출석률</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 우측: 인터랙티브 출석 체크 위젯 -->
+                <div class="attendance-widget">
+                    <div>
+                        <div class="widget-header">
+                            <h4>오늘의 실시간 출석부</h4>
+                            <span class="date-tag" id="today-date">2026.12.02</span>
+                        </div>
+                        <ul class="member-list" id="member-list">
+                            <!-- 자바스크립트로 동적 렌더링 -->
+                        </ul>
+                    </div>
+
+                    <form class="add-member-form" id="add-member-form">
+                        <input type="text" id="new-member-name" placeholder="새 학생 이름 입력 (예: 정하은)" maxlength="12" required>
+                        <button type="submit">추가</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 프로젝트 갤러리 -->
+    <section id="projects" class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">프로젝트 갤러리</h2>
+                <p class="section-subtitle">출석관리 시스템과 함께 구축한 주요 운영 및 관리 사례입니다.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="project-card">
+                    <div class="project-thumb">QR</div>
+                    <div class="project-body">
+                        <span class="project-tag">대학 스터디 · 자동화</span>
+                        <h3>비대면 QR 출결 체크인</h3>
+                        <p>강의실 입장 시 고유 코드 스캔만으로 지각 여부와 입실 시간이 자동 기록되는 경량 웹 시스템입니다.</p>
+                        <div class="project-meta">
+                            <span>참여 인원 120명</span>
+                            <span>출석률 96.4%</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb alt">REPORT</div>
+                    <div class="project-body">
+                        <span class="project-tag">교육기관 · 데이터 시각화</span>
+                        <h3>월간 출결 통계 리포트</h3>
+                        <p>주차별·월별 출석 추이를 한눈에 파악하고 결석 주의 인원을 자동으로 분류해 주는 대시보드입니다.</p>
+                        <div class="project-meta">
+                            <span>리포트 생성 3초</span>
+                            <span>오류율 0%</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb sage">TEAM</div>
+                    <div class="project-body">
+                        <span class="project-tag">사내 워크숍 · 모바일 웹</span>
+                        <h3>모바일 원터치 팀 출석부</h3>
+                        <p>외부 현장 워크숍 및 세미나 환경에서 스마트폰 한 손 조작만으로 빠르게 인원을 파악합니다.</p>
+                        <div class="project-meta">
+                            <span>모바일 최적화</span>
+                            <span>실시간 동기화</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 스킬 -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">핵심 스킬 & 역량</h2>
+                <p class="section-subtitle">안정적인 출석관리 환경과 사용자 중심 인터페이스를 만드는 기술입니다.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-name">출결 데이터 설계 및 관리</span>
+                        <span class="skill-percent">95%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: 95%;"></div>
+                    </div>
+                    <p class="skill-desc">누락 없는 실시간 상태 변경, 출석률 자동 연산 및 로컬 데이터 보존 로직 구현</p>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-name">반응형 모바일 UI/UX 디자인</span>
+                        <span class="skill-percent">92%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: 92%;"></div>
+                    </div>
+                    <p class="skill-desc">스마트폰, 태블릿, 데스크톱 모든 화면 크기에서 터치하기 편한 직관적 레이아웃</p>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-name">순수 웹 표준 프론트엔드 (HTML/CSS/JS)</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: 90%;"></div>
+                    </div>
+                    <p class="skill-desc">외부 라이브러리 의존성 없이 빠르고 가볍게 동작하는 제로 디펜던시 웹 애플리케이션</p>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-top">
+                        <span class="skill-name">운영 자동화 및 커뮤니케이션</span>
+                        <span class="skill-percent">88%</span>
+                    </div>
+                    <div class="progress-bg">
+                        <div class="progress-fill" style="width: 88%;"></div>
+                    </div>
+                    <p class="skill-desc">현장 운영자의 피드백을 반영한 단축 워크플로우 설계 및 안내 시스템 구축</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 연락처 -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <div class="contact-info">
+                    <h3>문의 및 도입 상담</h3>
+                    <p>출석관리 시스템 커스터마이징이나 협업 제안이 있으시면 언제든 편하게 메시지를 남겨주세요.</p>
+                    <ul class="contact-list">
+                        <li>이메일: attendance.kim@example.com</li>
+                        <li>연락처: 010-1234-5678</li>
+                        <li>운영시간: 평일 09:00 ~ 18:00</li>
+                    </ul>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="sender-name">성함 / 소속</label>
+                        <input type="text" id="sender-name" placeholder="홍길동 / OO스터디" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sender-email">회신받을 이메일</label>
+                        <input type="email" id="sender-email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sender-msg">문의 내용</label>
+                        <textarea id="sender-msg" rows="3" placeholder="필요한 출석관리 기능이나 문의 사항을 적어주세요." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">메시지 보내기</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 김민준 스마트 출석관리. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 알림 메시지 박스 -->
+    <div id="toast" class="toast">알림 메시지</div>
+
+    <script>
+        // 초기 출석 명단 데이터
+        const members = [
+            { id: 1, name: "이서연", role: "팀장 · 기획", status: "present" },
+            { id: 2, name: "박지훈", role: "개발 · 백엔드", status: "present" },
+            { id: 3, name: "최유진", role: "디자인 · UI", status: "late" },
+            { id: 4, name: "정우성", role: "운영 · 매니저", status: "present" }
+        ];
+
+        const statusConfig = {
+            present: { label: "출석", className: "status-present", next: "late" },
+            late: { label: "지각", className: "status-late", next: "absent" },
+            absent: { label: "결석", className: "status-absent", next: "present" }
+        };
+
+        const memberListEl = document.getElementById("member-list");
+        const statTotalEl = document.getElementById("stat-total");
+        const statPresentEl = document.getElementById("stat-present");
+        const statRateEl = document.getElementById("stat-rate");
+        const toastEl = document.getElementById("toast");
+
+        // 토스트 알림 함수
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add("show");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toastEl.classList.remove("show");
+            }, 2500);
+        }
+
+        // 출석 명단 및 통계 렌더링
+        function renderAttendance() {
+            memberListEl.innerHTML = "";
+
+            if (members.length === 0) {
+                memberListEl.innerHTML = `<li class="empty-list">등록된 학생이 없습니다. 아래에서 새 학생을 추가해 주세요.</li>`;
+            } else {
+                members.forEach((member) => {
+                    const li = document.createElement("li");
+                    li.className = "member-item";
+
+                    const currentStatus = statusConfig[member.status];
+
+                    li.innerHTML = `
+                        <div class="member-info">
+                            <strong>${member.name}</strong>
+                            <span>${member.role}</span>
+                        </div>
+                        <div class="member-actions">
+                            <button type="button" class="status-btn ${currentStatus.className}" data-id="${member.id}">
+                                ${currentStatus.label}
+                            </button>
+                            <button type="button" class="delete-btn" data-id="${member.id}" title="${member.name} 삭제" aria-label="${member.name} 삭제">
+                                ✕
+                            </button>
+                        </div>
+                    `;
+
+                    memberListEl.appendChild(li);
+                });
+            }
+
+            // 통계 계산 (순수 출석 기준)
+            const total = members.length;
+            const presentCount = members.filter((m) => m.status === "present").length;
+            const rate = total === 0 ? 0 : Math.round((presentCount / total) * 100);
+
+            statTotalEl.textContent = `${total}명`;
+            statPresentEl.textContent = `${presentCount}명`;
+            statRateEl.textContent = `${rate}%`;
+        }
+
+        // 출석 상태 토글 및 학생 삭제 이벤트
+        memberListEl.addEventListener("click", (e) => {
+            const statusBtn = e.target.closest(".status-btn");
+            if (statusBtn) {
+                const id = Number(statusBtn.dataset.id);
+                const target = members.find((m) => m.id === id);
+                if (target) {
+                    target.status = statusConfig[target.status].next;
+                    renderAttendance();
+                    showToast(`${target.name} 학생의 상태가 '${statusConfig[target.status].label}'(으)로 변경되었습니다.`);
+                }
+                return;
+            }
+
+            const deleteBtn = e.target.closest(".delete-btn");
+            if (deleteBtn) {
+                const id = Number(deleteBtn.dataset.id);
+                const index = members.findIndex((m) => m.id === id);
+                if (index !== -1) {
+                    const removedName = members[index].name;
+                    members.splice(index, 1);
+                    renderAttendance();
+                    showToast(`${removedName} 학생이 출석부에서 삭제되었습니다.`);
+                }
+            }
+        });
+
+        // 새 학생 추가 이벤트
+        document.getElementById("add-member-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const input = document.getElementById("new-member-name");
+            const name = input.value.trim();
+
+            if (!name) return;
+
+            members.push({
+                id: Date.now(),
+                name: name,
+                role: "신규 학생",
+                status: "present"
+            });
+
+            input.value = "";
+            renderAttendance();
+            showToast(`${name} 학생이 출석부에 추가되었습니다.`);
+        });
+
+        // 연락처 폼 제출 이벤트
+        document.getElementById("contact-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("sender-name").value.trim();
+            showToast(`${name}님의 문의가 정상적으로 접수되었습니다.`);
+            e.target.reset();
+        });
+
+        // 오늘 날짜 자동 표시
+        const today = new Date();
+        const formattedDate = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
+        document.getElementById("today-date").textContent = formattedDate;
+
+        // 초기 화면 렌더링
+        renderAttendance();
+    </script>
+</body>
+</html>
